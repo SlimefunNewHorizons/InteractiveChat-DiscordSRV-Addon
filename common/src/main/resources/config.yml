@@ -170,6 +170,10 @@ DiscordCommands:
     ListBungeecordPlayers: true
     #List only players on servers where InteractiveChat is installed and has info about
     OnlyInteractiveChatServers: true
+    #Only list players whose value for this placeholder equals the DiscordSRV channel name
+    #the list was requested in. The "global" channel always lists everyone.
+    #Leave empty to list everyone in every channel
+    ChannelPlaceholder: ""
     #Message to display when no one is online
     EmptyServer: "There are no players online."
     #Delete the tablist message after X seconds (Set to 0 to not have it automatically deleted)

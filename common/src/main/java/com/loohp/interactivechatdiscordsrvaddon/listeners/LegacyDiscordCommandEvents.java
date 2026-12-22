@@ -37,6 +37,7 @@ import com.loohp.interactivechat.utils.PlayerUtils;
 import com.loohp.interactivechatdiscordsrvaddon.InteractiveChatDiscordSrvAddon;
 import com.loohp.interactivechatdiscordsrvaddon.graphics.ImageGeneration;
 import com.loohp.interactivechatdiscordsrvaddon.graphics.ImageUtils;
+import com.loohp.interactivechatdiscordsrvaddon.utils.PlayerListChannelFilter;
 import github.scarsz.discordsrv.DiscordSRV;
 import github.scarsz.discordsrv.api.ListenerPriority;
 import github.scarsz.discordsrv.api.Subscribe;
@@ -104,6 +105,7 @@ public class LegacyDiscordCommandEvents {
                     return icPlayer == null || !icPlayer.isVanished();
                 }).collect(Collectors.toMap(each -> each, each -> PlayerUtils.getPing(each), (a, b) -> a));
             }
+            PlayerListChannelFilter.apply(players, minecraftChannel);
             if (players.isEmpty()) {
                 event.setPlayerListMessage(ChatColorUtils.stripColor(InteractiveChatDiscordSrvAddon.plugin.playerlistCommandEmptyServer));
             } else {

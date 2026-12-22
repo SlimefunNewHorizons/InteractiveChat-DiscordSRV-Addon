@@ -79,6 +79,7 @@ import com.loohp.interactivechatdiscordsrvaddon.utils.DiscordContentUtils;
 import com.loohp.interactivechatdiscordsrvaddon.utils.ResourcePackInfoUtils;
 import com.loohp.interactivechatdiscordsrvaddon.utils.TranslationKeyUtils;
 import com.loohp.interactivechatdiscordsrvaddon.wrappers.TitledInventoryWrapper;
+import com.loohp.interactivechatdiscordsrvaddon.utils.PlayerListChannelFilter;
 import github.scarsz.discordsrv.DiscordSRV;
 import github.scarsz.discordsrv.api.commands.PluginSlashCommand;
 import github.scarsz.discordsrv.api.commands.SlashCommand;
@@ -758,6 +759,7 @@ public class DiscordCommands implements Listener, SlashCommandProvider {
                         return icPlayer == null || !icPlayer.isVanished();
                     }).collect(Collectors.toMap(each -> each, each -> PlayerUtils.getPing(each), (a, b) -> a));
                 }
+                PlayerListChannelFilter.apply(players, minecraftChannel);
                 if (players.isEmpty()) {
                     event.getHook().editOriginal(ChatColorUtils.stripColor(InteractiveChatDiscordSrvAddon.plugin.playerlistCommandEmptyServer)).queue();
                 } else {
